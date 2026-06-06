@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Swiftie DB{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ts-gold: #C9A84C;
+            --ts-dark: #1a1a2e;
+            --ts-purple: #6B4C93;
+            --ts-pink: #E8A0BF;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f9f5ff;
+            color: #2c2c2c;
+        }
+        h1, h2, h3, .brand-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, var(--ts-dark) 0%, var(--ts-purple) 100%);
+            box-shadow: 0 2px 20px rgba(107, 76, 147, 0.4);
+        }
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--ts-gold) !important;
+            letter-spacing: 1px;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.85) !important;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: var(--ts-gold) !important;
+        }
+        .btn-primary {
+            background: var(--ts-purple);
+            border-color: var(--ts-purple);
+        }
+        .btn-primary:hover {
+            background: var(--ts-dark);
+            border-color: var(--ts-dark);
+        }
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(107, 76, 147, 0.15);
+        }
+        .card-header {
+            background: linear-gradient(135deg, var(--ts-dark), var(--ts-purple));
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            font-family: 'Playfair Display', serif;
+        }
+        .badge-ts {
+            background: var(--ts-gold);
+            color: var(--ts-dark);
+            font-weight: 700;
+        }
+        footer {
+            background: var(--ts-dark);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+        .page-hero {
+            background: linear-gradient(135deg, var(--ts-dark) 0%, var(--ts-purple) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+        }
+        .page-hero h1 { color: var(--ts-gold); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">🌟 Swiftie DB</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'era_lista' %}">🌙 Eras</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'album_lista' %}">💿 Álbumes</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'cancion_lista' %}">🎵 Canciones</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'concierto_lista' %}">🎤 Conciertos</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/">⚙️ Admin</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container mb-5">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{% if message.tags == 'warning' %}warning{% else %}success{% endif %} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% block contenido %}{% endblock %}
+</div>
+
+<footer class="py-4 mt-5">
+    <div class="container text-center">
+        <p class="mb-0">Swiftie DB &mdash; Proyecto Final Django &mdash; "Long story short, I survived." 🌟</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

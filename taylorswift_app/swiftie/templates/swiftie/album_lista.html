@@ -1,0 +1,39 @@
+{% extends 'swiftie/base.html' %}
+{% block titulo %}Álbumes – Swiftie DB{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>💿 Álbumes</h2>
+    <a href="{% url 'album_crear' %}" class="btn btn-primary">+ Nuevo Álbum</a>
+</div>
+
+{% if albumes %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Título</th><th>Era</th><th>Año</th><th>TV?</th><th>Canciones</th><th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for album in albumes %}
+        <tr>
+            <td><strong>{{ album.titulo }}</strong></td>
+            <td>{{ album.era }}</td>
+            <td>{{ album.anio_lanzamiento }}</td>
+            <td>{% if album.es_taylors_version %}⭐{% endif %}</td>
+            <td><span class="badge" style="background:var(--ts-purple)">{{ album.canciones.count }}</span></td>
+            <td class="d-flex gap-1">
+                <a href="{% url 'album_detalle' album.pk %}" class="btn btn-sm btn-outline-primary">👁️</a>
+                <a href="{% url 'album_editar' album.pk %}" class="btn btn-sm btn-outline-secondary">✏️</a>
+                <a href="{% url 'album_eliminar' album.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-info">No hay álbumes aún. <a href="{% url 'album_crear' %}">Crear uno</a></div>
+{% endif %}
+{% endblock %}

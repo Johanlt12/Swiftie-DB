@@ -1,0 +1,46 @@
+{% extends 'swiftie/base.html' %}
+{% block titulo %}Eras – Swiftie DB{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🌙 Eras de Taylor Swift</h2>
+    <a href="{% url 'era_crear' %}" class="btn btn-primary">+ Nueva Era</a>
+</div>
+
+{% if eras %}
+<div class="row g-4">
+    {% for era in eras %}
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header d-flex align-items-center gap-2">
+                <span style="width:18px;height:18px;background:{{ era.color_representativo }};border-radius:50%;display:inline-block;border:2px solid rgba(255,255,255,0.5);"></span>
+                {{ era.nombre }}
+            </div>
+            <div class="card-body">
+                <p class="text-muted small">
+                    {% if era.anio_fin %}
+                        {{ era.anio_inicio }} – {{ era.anio_fin }}
+                    {% else %}
+                        {{ era.anio_inicio }} – presente
+                    {% endif %}
+                </p>
+                {% if era.descripcion %}
+                    <p class="card-text">{{ era.descripcion|truncatewords:20 }}</p>
+                {% endif %}
+                <div class="mt-2">
+                    <span class="badge" style="background:var(--ts-purple)">{{ era.albumes.count }} álbumes</span>
+                </div>
+            </div>
+            <div class="card-footer bg-white d-flex gap-2">
+                <a href="{% url 'era_detalle' era.pk %}" class="btn btn-sm btn-outline-primary">👁️ Ver</a>
+                <a href="{% url 'era_editar' era.pk %}" class="btn btn-sm btn-outline-secondary">✏️ Editar</a>
+                <a href="{% url 'era_eliminar' era.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <div class="alert alert-info">Aún no hay eras registradas. <a href="{% url 'era_crear' %}">¡Crea la primera!</a></div>
+{% endif %}
+{% endblock %}

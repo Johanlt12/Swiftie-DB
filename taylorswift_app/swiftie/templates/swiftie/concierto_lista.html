@@ -1,0 +1,43 @@
+{% extends 'swiftie/base.html' %}
+{% block titulo %}Conciertos – Swiftie DB{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🎤 Conciertos</h2>
+    <a href="{% url 'concierto_crear' %}" class="btn btn-primary">+ Nuevo Concierto</a>
+</div>
+
+{% if conciertos %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr><th>Gira</th><th>Ciudad</th><th>País</th><th>Fecha</th><th>Estadio</th><th>Asistentes</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        {% for c in conciertos %}
+        <tr>
+            <td><span class="badge" style="background:var(--ts-purple)">{{ c.get_gira_display }}</span></td>
+            <td><strong>{{ c.ciudad }}</strong></td>
+            <td>{{ c.pais }}</td>
+            <td>{{ c.fecha }}</td>
+            <td>{{ c.estadio }}</td>
+            <td>
+                {% if c.asistentes %}
+                    {{ c.asistentes|floatformat:0 }}
+                {% else %}
+                    –
+                {% endif %}
+            </td>
+            <td class="d-flex gap-1">
+                <a href="{% url 'concierto_editar' c.pk %}" class="btn btn-sm btn-outline-secondary">✏️</a>
+                <a href="{% url 'concierto_eliminar' c.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-info">No hay conciertos aún. <a href="{% url 'concierto_crear' %}">Agregar uno</a></div>
+{% endif %}
+{% endblock %}

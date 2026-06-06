@@ -1,0 +1,37 @@
+{% extends 'swiftie/base.html' %}
+{% block titulo %}Canciones – Swiftie DB{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🎵 Canciones</h2>
+    <a href="{% url 'cancion_crear' %}" class="btn btn-primary">+ Nueva Canción</a>
+</div>
+
+{% if canciones %}
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr><th>#</th><th>Título</th><th>Álbum</th><th>Era</th><th>Duración</th><th>Vault</th><th>Acciones</th></tr>
+    </thead>
+    <tbody>
+        {% for cancion in canciones %}
+        <tr>
+            <td class="text-muted">{{ cancion.numero_pista }}</td>
+            <td><strong>{{ cancion.titulo }}</strong></td>
+            <td>{{ cancion.album }}</td>
+            <td><span class="badge" style="background:{{ cancion.album.era.color_representativo }}">{{ cancion.album.era }}</span></td>
+            <td>{{ cancion.duracion_formateada }}</td>
+            <td>{% if cancion.es_vault_track %}🔒{% endif %}</td>
+            <td class="d-flex gap-1">
+                <a href="{% url 'cancion_editar' cancion.pk %}" class="btn btn-sm btn-outline-secondary">✏️</a>
+                <a href="{% url 'cancion_eliminar' cancion.pk %}" class="btn btn-sm btn-outline-danger">🗑️</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-info">No hay canciones aún. <a href="{% url 'cancion_crear' %}">Agregar una</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'swiftie/base.html' %}
+{% block titulo %}{{ album }} – Swiftie DB{% endblock %}
+
+{% block contenido %}
+<div class="page-hero">
+    <h1>💿 {{ album.titulo }}{% if album.es_taylors_version %} <small class="fs-5">(Taylor's Version)</small>{% endif %}</h1>
+    <p class="mb-0 opacity-75">{{ album.era }} · {{ album.anio_lanzamiento }}</p>
+</div>
+
+{% if album.descripcion %}
+<p class="lead mb-4">{{ album.descripcion }}</p>
+{% endif %}
+
+<h3 class="mb-3">🎵 Lista de canciones</h3>
+{% if canciones %}
+<div class="table-responsive">
+<table class="table table-hover">
+    <thead class="table-dark">
+        <tr><th>#</th><th>Título</th><th>Duración</th><th>Vault?</th></tr>
+    </thead>
+    <tbody>
+        {% for cancion in canciones %}
+        <tr>
+            <td class="text-muted">{{ cancion.numero_pista }}</td>
+            <td>{{ cancion.titulo }}</td>
+            <td>{{ cancion.duracion_formateada }}</td>
+            <td>{% if cancion.es_vault_track %}🔒{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">Este álbum no tiene canciones registradas aún.</p>
+{% endif %}
+
+<div class="d-flex gap-2 mt-4">
+    <a href="{% url 'album_editar' album.pk %}" class="btn btn-primary">✏️ Editar</a>
+    <a href="{% url 'album_lista' %}" class="btn btn-outline-secondary">← Volver</a>
+</div>
+{% endblock %}

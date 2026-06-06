@@ -1,0 +1,44 @@
+{% extends 'swiftie/base.html' %}
+{% block titulo %}{{ era.nombre }} – Swiftie DB{% endblock %}
+
+{% block contenido %}
+<div class="page-hero">
+    <div class="d-flex align-items-center gap-3">
+        <span style="width:30px;height:30px;background:{{ era.color_representativo }};border-radius:50%;border:3px solid rgba(255,255,255,0.6);display:inline-block;"></span>
+        <h1 class="mb-0">{{ era.nombre }}</h1>
+    </div>
+    <p class="mt-2 mb-0 opacity-75">
+        {% if era.anio_fin %}{{ era.anio_inicio }} – {{ era.anio_fin }}{% else %}{{ era.anio_inicio }} – presente{% endif %}
+    </p>
+</div>
+
+{% if era.descripcion %}
+<p class="lead mb-4">{{ era.descripcion }}</p>
+{% endif %}
+
+<h3 class="mb-3">💿 Álbumes de esta era</h3>
+{% if era.albumes.all %}
+<div class="row g-3 mb-4">
+    {% for album in era.albumes.all %}
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5>{{ album.titulo }}</h5>
+                <p class="text-muted small">{{ album.anio_lanzamiento }}
+                    {% if album.es_taylors_version %}<span class="badge badge-ts ms-1">TV</span>{% endif %}
+                </p>
+                <a href="{% url 'album_detalle' album.pk %}" class="btn btn-sm btn-outline-primary">Ver canciones</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No hay álbumes en esta era.</p>
+{% endif %}
+
+<div class="d-flex gap-2 mt-4">
+    <a href="{% url 'era_editar' era.pk %}" class="btn btn-primary">✏️ Editar era</a>
+    <a href="{% url 'era_lista' %}" class="btn btn-outline-secondary">← Volver</a>
+</div>
+{% endblock %}
